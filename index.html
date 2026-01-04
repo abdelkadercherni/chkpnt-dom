@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopping Cart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f5f6fa;
+      padding: 40px;
+    }
+
+    .cart {
+      max-width: 700px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #eee;
+      transition: all 0.3s ease;
+    }
+
+    .cart-item.remove {
+      opacity: 0;
+      transform: translateX(50px);
+    }
+
+    .item-info h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .item-price {
+      font-weight: bold;
+      color: #2f3640;
+    }
+
+    .item-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .item-controls button {
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 50%;
+      background: #dcdde1;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn-like {
+      font-size: 22px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: #ccc;
+      transition: color 0.3s;
+    }
+
+    .btn-like.liked {
+      color: red;
+    }
+
+    .btn-delete {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .cart-total {
+      text-align: right;
+      margin-top: 25px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cart">
+
+    <!-- ITEM 1 -->
+    <div class="cart-item">
+      <div class="item-info">
+        <h3>Product One</h3>
+        <span class="item-price" data-price="50">50</span> $
+      </div>
+
+      <div class="item-controls">
+        <button class="btn-minus">-</button>
+        <span class="item-qty">1</span>
+        <button class="btn-plus">+</button>
+      </div>
+
+      <div class="item-actions">
+        <button class="btn-like">❤</button>
+        <button class="btn-delete">🗑</button>
+      </div>
+    </div>
+
+    <!-- ITEM 2 -->
+    <div class="cart-item">
+      <div class="item-info">
+        <h3>Product Two</h3>
+        <span class="item-price" data-price="80">80</span> $
+      </div>
+
+      <div class="item-controls">
+        <button class="btn-minus">-</button>
+        <span class="item-qty">1</span>
+        <button class="btn-plus">+</button>
+      </div>
+
+      <div class="item-actions">
+        <button class="btn-like">❤</button>
+        <button class="btn-delete">🗑</button>
+      </div>
+    </div>
+
+    <!-- TOTAL -->
+    <div class="cart-total">
+      Total: <span id="total-price">0 $</span>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const totalPriceEl = document.getElementById("total-price");
+
+      function updateTotal() {
+        let total = 0;
+        document.querySelectorAll(".cart-item").forEach(item => {
+          const qty = parseInt(item.querySelector(".item-qty").textContent);
+          const price = parseFloat(item.querySelector(".item-price").dataset.price);
+          total += qty * price;
+        });
+        totalPriceEl.textContent = total + " $";
+      }
+
+      document.querySelectorAll(".cart-item").forEach(item => {
+        const plus = item.querySelector(".btn-plus");
+        const minus = item.querySelector(".btn-minus");
+        const del = item.querySelector(".btn-delete");
+        const like = item.querySelector(".btn-like");
+        const qty = item.querySelector(".item-qty");
+
+        plus.addEventListener("click", () => {
+          qty.textContent++;
+          updateTotal();
+        });
+
+        minus.addEventListener("click", () => {
+          if (qty.textContent > 1) {
+            qty.textContent--;
+            updateTotal();
+          }
+        });
+
+        del.addEventListener("click", () => {
+          item.classList.add("remove");
+          setTimeout(() => {
+            item.remove();
+            updateTotal();
+          }, 300);
+        });
+
+        like.addEventListener("click", () => {
+          like.classList.toggle("liked");
+        });
+      });
+
+      updateTotal();
+    });
+  </script>
+
+</body>
+</html>
